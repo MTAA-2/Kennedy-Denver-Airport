@@ -563,3 +563,28 @@ font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Rob
 /* "What happens next" — step cards with titles, as on the sample */
 .steps li { background: #ffffff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; align-items: start; }
 .steps strong { display: block; font-size: 18px; }
+
+/* ============================================================
+   Hero image — Denver food worker photo (added 2026-12-04).
+   Desktop: the wide 16:9 crop fills the empty space in the
+   hero's left column, below the headline and text, beside the
+   form card. The form spans both grid rows so the image sits
+   next to it, not underneath it.
+   Mobile: the figure comes after the form in the document, so
+   in the single-column layout it drops below the form and the
+   form stays near the top of the page.
+   The 4:5 portrait (images/denver-food-worker.webp) is kept
+   in images/ as an alternate.
+   ============================================================ */
+.hero-image { margin: 0; }
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+@media (min-width: 901px) {
+  .hero-image { grid-column: 1; grid-row: 2; }
+  .hero-form { grid-column: 2; grid-row: 1 / span 2; }
+}

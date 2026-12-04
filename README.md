@@ -8,6 +8,37 @@ Built from the overtime Version A build
 embed, recolored and re-laid-out for this version. HTML + CSS
 only, no PHP.
 
+## Update — 2026-12-04: hero image + live files carried over
+
+- **Base files:** this folder now holds his current live page
+  (`index-cb0fdb0b.html` / `style-11e9cd0f.css`, uploaded
+  2026-12-04), replacing the Nov 20 delivery + Dec 1 patch.
+  His live edits carried over: new H1 ("Were You Paid for Your
+  Time in the TSA Line?"), the "Free, confidential review. No
+  fee unless we win." hero note (badges removed), the breaks
+  aside moved inside the form card, IBM Plex Sans headings,
+  favicon + og:image, and the form embed below.
+- **Hero image:** the text-free Denver food-worker photo fills
+  the empty space in the hero's left column, below the headline
+  and text, beside the form card (desktop); on mobile it drops
+  below the form so the form stays near the top. Uses the wide
+  16:9 crop `images/denver-food-worker-wide.webp`. The form
+  card itself is untouched — the Dec 1–4 flex fix (no fixed
+  height, iframe height driven by the embed) is in these files
+  as verified live 2026-12-04.
+- **Stylesheet is `css/style.css?v=3`** (fresh cache-buster;
+  the live page currently links it with no version).
+- **Form embed is now nf_77bb20c03b224412814ef475b80072fc
+  (formId 22)** — the live form was swapped after the Nov 20
+  delivery (which had nf_3270a8... / formId 18), same as the
+  checklist page's form swap. Carried over as uploaded.
+- **Hero height:** the image makes the hero roughly 60px taller
+  on the first question, so the form card's overlap with the
+  next section is reduced on Q1; it grows back on longer steps
+  (step 2 and contact run taller than the hero). Nothing
+  overlaps the journey heading. Not measured live yet — re-check
+  after deploy.
+
 ## Subject
 
 Denver International Airport restaurant and shop workers —
@@ -23,8 +54,9 @@ centers, no overtime premium.
 
 - MTAA CIPA block script in the head
 - Meta Pixel **1238664640565416** + ViewContent
-- MTAA form embed **nf_3270a8a1b0e4425cb70e9f97f2fa5a3c** in the
-  overflow form card (hangs past the hero, scrolls internally)
+- MTAA form embed **nf_77bb20c03b224412814ef475b80072fc** (formId 22)
+  in the overflow form card (hangs past the hero; the card flexes
+  with the form)
 - Relative footer legal links (privacy-policy.html / disclaimer.html)
 
 ## Branding
@@ -57,8 +89,8 @@ Matches the client's file exactly:
 | Headline highlighter | yellow `#ffd15c`–`#ffe7a8` gradient |
 | Step circles | yellow `#ffd15c` |
 
-Headings use **Fredoka** (the sample's rounded display face);
-body is **Nunito**. Buttons are full pills with the 4px
+Headings use **IBM Plex Sans** (his live edit — the Nov 20
+build used Fredoka); body is **Nunito**. Buttons are full pills with the 4px
 sun-deep (`#e9b322`) bottom edge, as on the sample. Section
 headings carry no band on this sample, so the framework's band
 was removed.
@@ -67,10 +99,11 @@ was removed.
 
 In the sample's order:
 
-1. Hero: "Denver Airport Restaurant and Shop Workers: Unpaid
-   TSA Screening?" with the yellow highlight, the subhead, the
-   "5 quick taps / About 2 minutes" badges, and the form card
-   beside it
+1. Hero: "Denver Airport Restaurant & Shop Workers: Were You
+   Paid for Your Time in the TSA Line?" with the yellow
+   highlight, the subhead, the "Free, confidential review. No
+   fee unless we win." note, the food-worker photo below the
+   copy, and the form card beside it
 2. "Your shift starts in the security line" — the journey card
    with the four-stop path (TSA line / Screening / Train or
    walk — each "unpaid?" — then Clock in, "paid"), the mint
@@ -111,9 +144,13 @@ usual placeholder. Diff-verified.
   the header and footer (same file as the overtime builds).
   Drop it into this folder's root.
 
-There is no hero-photo placeholder: the sample has no hero
-image. The other parallax bands point at `YOUR-IMAGE-URL-HERE`
-(unused on this page's sections, kept from the framework).
+The hero photo is filled (2026-12-04): the wide 16:9 crop
+`images/denver-food-worker-wide.webp` sits in the hero's left
+column below the copy on desktop and below the form on mobile.
+The 4:5 portrait `images/denver-food-worker.webp` is kept in
+`images/` as an alternate. The other parallax bands point at
+`YOUR-IMAGE-URL-HERE` (unused on this page's sections, kept
+from the framework).
 
 ## Flags
 
@@ -140,3 +177,17 @@ image. The other parallax bands point at `YOUR-IMAGE-URL-HERE`
   inspection rule); questions 2–5, contact fields, and consent
   text are taken from the supplied file, and Q1 matches it
   exactly.
+- **Hero image (2026-12-04).** Desktop: the wide 16:9 crop
+  fills the left column below the copy, beside the form card
+  (the form spans both grid rows). Mobile: the figure sits
+  after the form in the document, so it drops below the form
+  and the form stays near the top. The hero runs roughly 60px
+  taller on Q1; the card's overlap with the next section is
+  reduced on the first question and grows back on longer steps.
+  Rendered heights not measured live yet — re-check after
+  deploy.
+- **Live form swap (2026-12-04).** The live form embed is now
+  nf_77bb20c03b224412814ef475b80072fc (formId 22), not the
+  nf_3270a8... (formId 18) from the Nov 20 delivery. Carried
+  over as uploaded; the checklist page's live form was swapped
+  the same way (nf_24b83b6d... / formId 21).
