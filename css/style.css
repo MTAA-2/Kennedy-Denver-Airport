@@ -113,7 +113,7 @@ body {
 }
 
 .hero-title {
-  font-family: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 52px;
   line-height: 1.08;
   letter-spacing: -0.5px;
@@ -324,7 +324,7 @@ body {
 .section-kicker--light { color: var(--gold-light); }
 
 .section-title {
-  font-family: "Fredoka", "Nunito", sans-serif;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 38px;
   line-height: 1.15;
   margin: 0 0 20px;
