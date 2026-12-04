@@ -39,6 +39,34 @@ only, no PHP.
   overlaps the journey heading. Not measured live yet — re-check
   after deploy.
 
+## Update — 2026-12-04: FAQ converted to the Denver claim
+
+- **Base files:** his 16:19 upload (`index-65b519b8.html` /
+  `style-92967c42.css`), built on the 15:26 hero-image delivery
+  (hero figure, `?v=3`, formId 22 all carried over). His two
+  other edits kept: "Call Us At:" before the header phone, and
+  a `<br>` before the journey section's button.
+- **FAQ converted:** the placeholder was the data-center
+  overtime page's FAQ (7 questions, `id="coverage"`, closing
+  button "CHECK MY OVERTIME PAY"). It is now the Denver wage
+  FAQ (`id="faq"`), 7 white cards in the page's own style:
+  the two one-word "No" answers were written out from the
+  page's own copy (employer retaliation — the form's own
+  "illegal to punish you" line; pay stubs — the form asks for
+  no documents); "What kind of workers" now reads Denver
+  Airport restaurant and shop workers, current or former, and
+  the pay types the form actually asks; the overtime-rate /
+  bonus / per diem question was replaced — it has no Denver
+  equivalent — with "What unpaid time might count?" (TSA line,
+  screening, train or walk, plus missed breaks, with the
+  journey card's Colorado-law line); the lawsuit-enrollment
+  and who-reviews answers are unchanged (they already match
+  this page's disclaimer); "What happens after I submit" now
+  follows this page's three steps. Closing button is now
+  "REQUEST A CASE REVIEW", the page's own CTA text.
+- **Stylesheet is `css/style.css?v=4`** (new cache-buster for
+  the FAQ rules).
+
 ## Subject
 
 Denver International Airport restaurant and shop workers —
@@ -103,18 +131,24 @@ In the sample's order:
    Paid for Your Time in the TSA Line?" with the yellow
    highlight, the subhead, the "Free, confidential review. No
    fee unless we win." note, the food-worker photo below the
-   copy, and the form card beside it
+   copy, and the form card beside it (the breaks aside —
+   "Missed rest breaks or worked through lunch? There is a
+   spot for that on the form too." — sits inside the form card)
 2. "Your shift starts in the security line" — the journey card
    with the four-stop path (TSA line / Screening / Train or
-   walk — each "unpaid?" — then Clock in, "paid"), the mint
+   walk — each "unpaid?" — then Clock in, "paid") and the mint
    "Colorado law might treat security screening as paid time."
-   callout, and the breaks aside ("Missed rest breaks or worked
-   through lunch? There is a spot for that on the form too.")
+   callout
 3. "What happens next" — the same three steps as white cards
    with yellow number circles
+4. "Frequently Asked Questions" — seven Q&As as white cards
+   (employer retaliation, pay stubs, who it covers, what
+   unpaid time counts, lawsuit enrollment, what happens after
+   submitting, who reviews), closing with a "REQUEST A CASE
+   REVIEW" button
 
-No FAQ, no qualify cards, no closing CTA section — this version
-has none, so neither does this build.
+No qualify cards, no closing CTA section — this version has
+none, so neither does this build.
 
 The five-question form (worked at a DEN restaurant or shop?;
 when started; how paid; unpaid time before clock-in — TSA line,
