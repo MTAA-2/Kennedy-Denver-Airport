@@ -8,11 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=6">
  <link rel="icon" href="KENNEDY-favicon.png" sizes="32x32">
   <link rel="icon" href="KENNEDY-favicon.png" type="image/svg+xml">
   <link rel="apple-touch-icon" href="KENNEDY-favicon.png">
-    <meta property="og:image" content="https://wagejusticehelp.com/" />
+    <meta property="og:title" content="Denver Airport Workers: Unpaid TSA Screening Time? | Kennedy Law Firm">
+<meta property="og:description" content="Denver Airport restaurant and shop workers: went through TSA security before clocking in? You may be owed wages for that time. Request a free case review — 5 quick questions, about 2 minutes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wagejusticehelp.com/images/denver-food-worker-wide-natural.webp">
+<meta property="og:image:width" content="1296">
+<meta property="og:image:height" content="729">
+<meta property="og:image:alt" content="Denver Airport restaurant worker pointing toward the TSA checkpoint">
 <!-- MTAA CIPA Block — must come FIRST -->
 <script src="https://geo.mtaa.ai/block.js"></script>
 <!-- Meta Pixel Code -->
@@ -52,7 +58,7 @@ src="https://www.facebook.com/tr?id=1238664640565416&ev=ViewContent&noscript=1"
     <a class="logo" href="/">
    <!-- Logo file: drop KENNEDY-logo.webp (from wagejusticehelp.com) into this folder -->
    <img class="logo-size" src="KENNEDY-logo.webp" alt="Kennedy Law Firm, LLP"> </a>
-      <div>Call Us At: <a class="header-phone" href="tel:+17134256445"><strong>713-425-6445</strong></a></div>
+      <div>Call or text: <a class="header-phone" href="tel:+17134256445"><strong>713-425-6445</strong></a></div>
   </div>
 </header>
 
@@ -63,7 +69,7 @@ src="https://www.facebook.com/tr?id=1238664640565416&ev=ViewContent&noscript=1"
       <p class="hero-eyebrow">Denver Airport Workers</p>
       <h1 class="hero-title">Denver Airport Restaurant & Shop Workers:<span class="l2"><mark> Were You Paid for Your Time in the TSA Line?</mark></span></h1>
       <p class="hero-sub">Went through TSA security before clocking in? You may be owed wages for that time.</p>
-      <p class="hero-note">Free, confidential review. No fee unless we win.</p>
+      <p class="hero-note">Free, confidential review. No fee unless your case is won.</p>
     </div>
 
     <!-- ============ FORM (IFRAME EMBED, OVERFLOW CARD) ============ -->
@@ -439,7 +445,7 @@ src="https://www.facebook.com/tr?id=1238664640565416&ev=ViewContent&noscript=1"
     </aside>
     </div>
     <figure class="hero-image">
-      <img src="images/denver-food-worker-wide.webp" alt="Denver Airport restaurant worker pointing toward the TSA checkpoint" width="1296" height="729">
+      <img src="images/denver-food-worker-wide-natural.webp" alt="Denver Airport restaurant worker pointing toward the TSA checkpoint" width="1296" height="729">
     </figure>
   </div>
 </section>
@@ -462,9 +468,8 @@ src="https://www.facebook.com/tr?id=1238664640565416&ev=ViewContent&noscript=1"
       </ol>
       <p class="law">Colorado's wage rules may count required security screening as paid work time.</p>
     </div>
-  <p class="center">
-      <a class="btn btn--cta" href="#form">REQUEST A CASE REVIEW</a>
-    </p>
+   <br>
+    <a class="btn btn--teal" href="#form">Request a Case Review</a>
   </div>
 </section>
 
@@ -477,9 +482,8 @@ src="https://www.facebook.com/tr?id=1238664640565416&ev=ViewContent&noscript=1"
       <li><span class="num">2</span><span><strong>The firm reviews them</strong>A lawyer looks at your answers.</span></li>
       <li><span class="num">3</span><span><strong>Someone from the firm will contact you to discuss your options.</strong></span></li>
     </ol>
-    <p class="center">
-      <a class="btn btn--cta" href="#form">REQUEST A CASE REVIEW</a>
-    </p>
+    <br>
+    <a class="btn btn--teal" href="#form">Request a Case Review</a>
   </div>
 </section>
 
@@ -500,7 +504,7 @@ src="https://www.facebook.com/tr?id=1238664640565416&ev=ViewContent&noscript=1"
 
     <div class="faq-item">
       <h3>What kind of workers does this cover?</h3>
-      <p>Restaurant and shop workers at Denver Airport — current or former — who had to clear TSA security before clocking in. The form asks how you were paid — hourly, by salary, or another way.</p>
+      <p>Airport workers at Denver International Airport, current or former, who had to clear TSA security before clocking in, including restaurant, shop, and other airport jobs.</p>
     </div>
 
     <div class="faq-item">
@@ -560,7 +564,7 @@ src="https://www.facebook.com/tr?id=1238664640565416&ev=ViewContent&noscript=1"
         <p class="footer-text">
           5 quick taps. About 2 minutes.
         </p>
-        <a class="btn btn--small btn--light" href="#form">Request a Case Review</a>
+        <a class="btn btn--teal" href="#form">Request a Case Review</a>
       </div>
     </div>
 
@@ -591,5 +595,34 @@ src="https://www.facebook.com/tr?id=1238664640565416&ev=ViewContent&noscript=1"
   </div>
 </footer>
 
+
+<script>
+/* Kennedy client feedback, Dec 10, 2026 — quiz box on phones.
+   The form runs in a cross-origin MTAA iframe, so this page cannot
+   scroll inside it; the embed posts mtaa-form:resize on every step.
+   When the height changes after the visitor has tapped into the form
+   and the card top has scrolled past, bring the card top (the top of
+   the new question) back into view. */
+(function () {
+  var card = document.getElementById("form");
+  if (!card) return;
+  var interacted = false, lastH = 0;
+  window.addEventListener("blur", function () {
+    var f = card.querySelector("iframe");
+    if (f && document.activeElement === f) interacted = true;
+  });
+  window.addEventListener("message", function (e) {
+    if (e.origin !== "https://forms.mtaa.ai") return;
+    var d = e.data;
+    if (!d || d.type !== "mtaa-form:resize" || typeof d.height !== "number") return;
+    var changed = Math.abs(d.height - lastH) > 80;
+    lastH = d.height;
+    if (!interacted || !changed) return;
+    if (card.getBoundingClientRect().top < -40) {
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+})();
+</script>
 </body>
 </html>

@@ -64,7 +64,7 @@ body {
 .logo { text-decoration: none; color: var(--navy); }
 .logo-text { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.01em; }
 .logo-amp { color: var(--gold); }
-.header-phone { color: #0b666b; font-size: 16px; font-weight: 600; }
+.header-phone { color: #0b666b; font-size: 16px; font-weight: 600; white-space: nowrap; }
 .logo-size { width: 300px; }
 .hero-video { margin: 0 0 24px; }
 
@@ -612,3 +612,9 @@ font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Rob
 }
 .faq-item p { margin: 0; color: var(--muted); }
 .faq .center { margin-top: 24px; }
+
+/* Kennedy client feedback, Dec 10, 2026: repeat "Request a Case Review"
+   buttons as solid teal (was small white pills); form card scroll target. */
+.btn--teal { background: #0b666b; color: #ffffff; padding: 14px 30px; font-size: 15px; border-radius: 999px; box-shadow: 0 4px 0 #084c50; }
+.btn--teal:hover { background: #0d7a80; }
+.hero-form { scroll-margin-top: 16px; }

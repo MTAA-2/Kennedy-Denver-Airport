@@ -225,3 +225,30 @@ from the framework).
   nf_3270a8... (formId 18) from the Nov 20 delivery. Carried
   over as uploaded; the checklist page's live form was swapped
   the same way (nf_24b83b6d... / formId 21).
+
+## Kennedy client edits — Dec 10, 2026
+
+Applied to this folder (the delivered FAQ build + phone-wrap fix; the files
+re-uploaded Dec 10 were the Dec 4 pre-FAQ base, so edits went here instead).
+Stylesheet bumped to `css/style.css?v=6` — this deploy also carries the
+mobile header-phone `nowrap` fix that was not yet live.
+
+- Header phone label: "Call Us At:" → "Call or text:"
+- Subheadline: "No fee unless we win." → "No fee unless your case is won."
+- Hero photo: magenta tint removed (white-balance correction), natural color.
+  Files renamed to `images/denver-food-worker-wide-natural.webp` (hero) and
+  `images/denver-food-worker-natural.webp` (4:5 alternate) so caches refresh;
+  tinted originals removed from the folder.
+- Repeat "Request a Case Review" buttons (×3): small white pills → solid teal
+  `.btn--teal` (#0b666b).
+- FAQ "What kind of workers does this cover?" answer replaced with the client's
+  wording (airport workers at DEN, current or former, incl. restaurant/shop/other).
+- Link preview: og:image pointed at the page URL; now points at the hero photo
+  (absolute URL) with og:title/description/type/width/height/alt added.
+- Quiz box on phones: added a small page-side script — after the visitor taps
+  into the form, a step-height change (mtaa-form:resize) scrolls the card top
+  back into view if it has scrolled past. The remaining symptoms (box staying
+  small after Start over, questions opening scrolled to the bottom, submit
+  errors above the visible area) happen inside the cross-origin MTAA iframe
+  and must be fixed in the form itself: scroll to top on each step change and
+  to the first error on failed submit, and send a resize after Start over.
