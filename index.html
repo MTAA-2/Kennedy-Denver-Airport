@@ -597,16 +597,19 @@ src="https://www.facebook.com/tr?id=249210042119489&ev=ViewContent&noscript=1"
 
 
 <script>
-/* Kennedy client feedback, Dec 10, 2026 — quiz box on phones.
+/* Auto-scroll to the top of the form after each question.
    The form runs in a cross-origin MTAA iframe, so this page cannot
-   scroll inside it; the embed posts mtaa-form:resize on every step.
-   When the height changes after the visitor has tapped into the form
-   and the card top has scrolled past, bring the card top (the top of
-   the new question) back into view. */
+   see the questions or scroll inside the frame; the embed posts
+   mtaa-form:resize whenever the form height changes, which happens
+   on every step. After the visitor has tapped into the form, a
+   height change means a new question has loaded: if the top of the
+   form card has scrolled out of view (the visitor was down at the
+   bottom of a long question), bring the card top back into view so
+   the new question starts at the top of the screen. */
 (function () {
   var card = document.getElementById("form");
   if (!card) return;
-  var interacted = false, lastH = 0;
+  var interacted = false, lastH = 0, timer = null;
   window.addEventListener("blur", function () {
     var f = card.querySelector("iframe");
     if (f && document.activeElement === f) interacted = true;
@@ -615,12 +618,21 @@ src="https://www.facebook.com/tr?id=249210042119489&ev=ViewContent&noscript=1"
     if (e.origin !== "https://forms.mtaa.ai") return;
     var d = e.data;
     if (!d || d.type !== "mtaa-form:resize" || typeof d.height !== "number") return;
-    var changed = Math.abs(d.height - lastH) > 80;
+    var changed = lastH !== 0 && Math.abs(d.height - lastH) > 10;
     lastH = d.height;
     if (!interacted || !changed) return;
-    if (card.getBoundingClientRect().top < -40) {
-      card.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    /* A step can post more than one resize; wait for it to settle,
+       then scroll once. */
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var top = card.getBoundingClientRect().top;
+      if (top < 0) {
+        window.scrollTo({
+          top: window.scrollY + top - 12,
+          behavior: "smooth"
+        });
+      }
+    }, 150);
   });
 })();
 </script>
